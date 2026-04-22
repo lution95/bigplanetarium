@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Big Planetarium's accessibility features and commitment to inclusive web design. Font controls, high contrast, keyboard navigation and more." />
+
+  <title>Accessibility – Big Planetarium</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <div id="a11y-live" aria-live="polite" aria-atomic="true"
+       style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"></div>
+
+  <div class="page-wrapper">
+
+    <!-- NAVIGATION -->
+    <header>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <a href="index.html" class="nav-logo" aria-label="Big Planetarium – Home">
+            <span class="nav-logo-icon" aria-hidden="true">🔭</span>
+            <span>Big Planetarium</span>
+          </a>
+          <button id="nav-toggle" class="nav-toggle" aria-controls="nav-links"
+                  aria-expanded="false" aria-label="Open navigation menu">☰</button>
+          <ul id="nav-links" class="nav-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galaxy.html">The Galaxy</a></li>
+            <li><a href="planets.html">Planets</a></li>
+            <li><a href="mars.html">Explore Mars</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Accessibility</span>
+      </nav>
+
+      <!-- PAGE HERO -->
+      <div class="page-hero">
+        <div class="page-hero-content">
+          <div class="section-label">Inclusive Design</div>
+          <h1 class="gradient-text">Accessibility Statement</h1>
+          <p style="max-width:58ch;margin:1rem auto 0;">
+            Big Planetarium is committed to making space education available to 
+            everyone. Here's what we've done to make this site as accessible as possible.
+          </p>
+        </div>
+      </div>
+
+      <!-- COMMITMENT -->
+      <section class="section" aria-labelledby="commitment-heading">
+        <div class="section-label">Our Commitment</div>
+        <h2 id="commitment-heading">Space Is for Everyone</h2>
+
+        <div class="grid-2">
+          <div class="reveal">
+            <p>
+              We believe science and education should be accessible to all people, regardless 
+              of disability, age, or background. This website has been designed and built with 
+              the <strong>Web Content Accessibility Guidelines (WCAG) 2.1</strong> in mind, 
+              aiming to meet at minimum Level AA compliance.
+            </p>
+            <p>
+              WCAG 2.1 is organised around four core principles: content must be 
+              <strong>Perceivable</strong>, <strong>Operable</strong>, 
+              <strong>Understandable</strong>, and <strong>Robust</strong> (often summarised as POUR).
+            </p>
+            <p>
+              The features listed on this page have been implemented specifically to help 
+              users who may have visual, motor, or cognitive impairments access the site 
+              effectively.
+            </p>
+          </div>
+
+          <div class="reveal">
+            <div class="info-box" role="note">
+              <p>
+                <strong>Try It Now:</strong> Use the accessibility widget in the 
+                bottom-right corner of this page to increase or decrease text size, 
+                or to toggle high-contrast mode.
+              </p>
+            </div>
+
+            <div style="background:var(--color-bg-card);border:1px solid var(--color-border);
+                        border-radius:var(--radius);padding:1.5rem;margin-top:1.25rem;">
+              <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--color-accent);">Conformance Status</h3>
+              <p style="font-size:0.9rem;">
+                This site aims to partially conform to 
+                <strong>WCAG 2.1 Level AA</strong>. 
+                "Partially conforming" means some parts of the content do not fully conform 
+                to the accessibility standard. We continue to improve.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- FEATURES IMPLEMENTED -->
+      <section class="section" aria-labelledby="features-heading">
+        <div class="section-label">What We've Done</div>
+        <h2 id="features-heading">Accessibility Features</h2>
+        <p>The following techniques have been implemented throughout this website:</p>
+
+        <div class="a11y-feature-grid reveal-stagger reveal" style="margin-top:1.5rem;">
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">🔤</div>
+            <h3>Font Size Controls</h3>
+            <p>
+              The A+ / A− / A buttons (bottom-right corner) allow users to increase, 
+              decrease, or reset the base font size. The preference is saved across 
+              page loads using <code>sessionStorage</code>.
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">⊙</div>
+            <h3>High Contrast Mode</h3>
+            <p>
+              The ⊙ button toggles a high-contrast theme that increases text-to-background 
+              contrast ratios, making text easier to read for users with low vision or 
+              colour deficiencies.
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">⌨️</div>
+            <h3>Full Keyboard Navigation</h3>
+            <p>
+              All interactive elements (buttons, links, tabs, accordions) are fully 
+              operable by keyboard alone. Tab order is logical and visible focus indicators 
+              are shown on every focusable element.
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">🔊</div>
+            <h3>Screen Reader Support</h3>
+            <p>
+              Semantic HTML5 elements (<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, 
+              <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, 
+              <code>&lt;figure&gt;</code>) provide meaningful structure. ARIA roles, labels, 
+              and live regions are used where additional context is needed.
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">🖼️</div>
+            <h3>Image Alt Text</h3>
+            <p>
+              Every image includes a descriptive <code>alt</code> attribute explaining what 
+              it shows. Decorative images are marked <code>aria-hidden="true"</code> so screen 
+              readers skip them.
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">🎯</div>
+            <h3>Skip Navigation Link</h3>
+            <p>
+              A "Skip to main content" link is the first focusable element on every page. 
+              It allows keyboard users to bypass the navigation and jump directly to the 
+              page's main content – a WCAG 2.4.1 requirement.
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">🎨</div>
+            <h3>Colour Contrast</h3>
+            <p>
+              Text and background colours have been chosen to meet WCAG AA contrast 
+              requirements (minimum 4.5:1 for normal text, 3:1 for large text). 
+              Information is never conveyed by colour alone.
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">🔁</div>
+            <h3>Reduced Motion Support</h3>
+            <p>
+              A CSS <code>@media (prefers-reduced-motion: reduce)</code> query disables 
+              all animations and transitions for users who have requested reduced motion 
+              in their operating system settings.
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">📱</div>
+            <h3>Responsive Design</h3>
+            <p>
+              The site works across screen sizes from mobile phones to large desktops, 
+              using flexible layouts and a mobile hamburger menu. Touch targets meet 
+              WCAG 2.5.5 minimum size recommendations (44×44 px).
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">📋</div>
+            <h3>ARIA Tabs &amp; Accordions</h3>
+            <p>
+              Tab components use the full ARIA tabs pattern (<code>role="tablist"</code>, 
+              <code>role="tab"</code>, <code>role="tabpanel"</code>) with arrow-key navigation. 
+              Accordions use <code>aria-expanded</code> and <code>aria-controls</code>.
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">📢</div>
+            <h3>Live Regions</h3>
+            <p>
+              Dynamic content updates (quiz feedback, font size changes, contrast toggle) 
+              are announced to screen readers using ARIA live regions 
+              (<code>aria-live="polite"</code> and <code>aria-live="assertive"</code>).
+            </p>
+          </div>
+
+          <div class="a11y-card">
+            <div class="a11y-icon" aria-hidden="true">🈳</div>
+            <h3>Plain Language</h3>
+            <p>
+              Content is written in plain, accessible English. Technical terms are explained 
+              when first introduced. Reading level is appropriate for a secondary-school 
+              audience and above.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- WCAG PRINCIPLES -->
+      <section class="section" aria-labelledby="wcag-heading">
+        <div class="section-label">WCAG 2.1</div>
+        <h2 id="wcag-heading">The Four Principles (POUR)</h2>
+        <p>Our accessibility approach maps to the four WCAG 2.1 principles:</p>
+
+        <div class="grid-2 reveal-stagger reveal" style="margin-top:1.5rem;">
+
+          <article class="card">
+            <div class="card-body">
+              <h3 class="text-primary">1. Perceivable</h3>
+              <p>Information must be presentable to users in ways they can perceive. 
+                 We address this with descriptive alt text for all images, 
+                 captions for videos where possible, and sufficient colour contrast.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <h3 class="text-accent">2. Operable</h3>
+              <p>Users must be able to operate the interface. All functionality 
+                 works via keyboard. There are no time limits. Focus indicators are 
+                 always visible. Touch targets are large enough.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <h3 class="text-accent2">3. Understandable</h3>
+              <p>Content and operation must be understandable. We use clear, plain language, 
+                 consistent navigation across all pages, and helpful error states 
+                 in the quiz.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <h3 class="text-primary">4. Robust</h3>
+              <p>Content must be robust enough to be interpreted by assistive technologies. 
+                 We use valid, semantic HTML5 and follow established ARIA patterns 
+                 so screen readers and other tools can parse our content reliably.</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- KNOWN LIMITATIONS -->
+      <section class="section" aria-labelledby="limitations-heading">
+        <div class="section-label">Known Limitations</div>
+        <h2 id="limitations-heading">Areas for Improvement</h2>
+
+        <div class="info-box" role="note">
+          <p>
+            This is an educational prototype. The following known limitations exist and 
+            we plan to address them in future development:
+          </p>
+        </div>
+
+        <ul style="list-style:none;padding:0;margin-top:1.5rem;display:flex;flex-direction:column;gap:1rem;">
+          <li style="display:flex;gap:1rem;align-items:flex-start;">
+            <span aria-hidden="true" style="color:var(--color-accent2);font-size:1.2rem;flex-shrink:0;">⚠</span>
+            <p style="margin:0;">
+              <strong>YouTube embeds:</strong> Embedded videos inherit YouTube's own 
+              accessibility features. We recommend enabling subtitles/captions within 
+              the YouTube player. Links to watch on YouTube directly are provided.
+            </p>
+          </li>
+          <li style="display:flex;gap:1rem;align-items:flex-start;">
+            <span aria-hidden="true" style="color:var(--color-accent2);font-size:1.2rem;flex-shrink:0;">⚠</span>
+            <p style="margin:0;">
+              <strong>External images:</strong> Images are served from Wikimedia Commons. 
+              If a user's browser blocks these, image alt text still provides textual 
+              equivalents of all visual information.
+            </p>
+          </li>
+          <li style="display:flex;gap:1rem;align-items:flex-start;">
+            <span aria-hidden="true" style="color:var(--color-accent2);font-size:1.2rem;flex-shrink:0;">⚠</span>
+            <p style="margin:0;">
+              <strong>Google Fonts:</strong> The custom fonts (Orbitron, Exo 2) require 
+              a network request. If unavailable, the browser falls back to a generic 
+              sans-serif font, which remains readable.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- FEEDBACK -->
+      <section class="section" aria-labelledby="feedback-heading">
+        <div class="section-label">Contact</div>
+        <h2 id="feedback-heading">Accessibility Feedback</h2>
+        <p>
+          If you encounter any accessibility barriers on this site, or if you have 
+          suggestions for improvement, we would love to hear from you.
+        </p>
+        <p>
+          This is an educational prototype – in a live deployment, a feedback form 
+          and contact email would be provided here.
+        </p>
+        <a href="index.html" class="btn btn-primary" style="margin-top:1rem;">
+          Back to Home
+        </a>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <a href="index.html" class="footer-brand" aria-label="Big Planetarium – Home">
+            <span aria-hidden="true">🔭</span> Big Planetarium
+          </a>
+          <p class="footer-tagline">Space education for everyone, from Bristol.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-nav" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galaxy.html">The Galaxy</a></li>
+            <li><a href="planets.html">Planets</a></li>
+            <li><a href="mars.html">Explore Mars</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-copy">
+        © 2026 Big Planetarium, Bristol. Educational prototype.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Accessibility controls -->
+  <div class="a11y-controls" role="group" aria-label="Accessibility controls">
+    <button id="btn-font-increase" title="Increase font size" aria-label="Increase font size">A+</button>
+    <button id="btn-font-decrease" title="Decrease font size" aria-label="Decrease font size">A−</button>
+    <button id="btn-font-reset"    title="Reset font size"    aria-label="Reset font size to default">A</button>
+    <button id="btn-contrast"      title="Toggle high contrast" aria-label="Toggle high contrast mode" aria-pressed="false">⊙</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

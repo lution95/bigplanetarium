@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore all 8 planets of our Solar System – from Mercury to Neptune. Facts, images, and more." />
+
+  <title>The Planets – Big Planetarium</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Planet filter buttons */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 100px;
+      border: 1px solid var(--color-border);
+      background: transparent;
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn:focus {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: rgba(167,139,250,0.08);
+    }
+
+    .filter-btn:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    .filter-btn.active {
+      background: var(--color-primary);
+      color: #000;
+      border-color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    /* Hide filtered cards */
+    .planet-card[data-hidden="true"] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <div id="a11y-live" aria-live="polite" aria-atomic="true"
+       style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"></div>
+
+  <div class="page-wrapper">
+
+    <!-- NAVIGATION -->
+    <header>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <a href="index.html" class="nav-logo" aria-label="Big Planetarium – Home">
+            <span class="nav-logo-icon" aria-hidden="true">🔭</span>
+            <span>Big Planetarium</span>
+          </a>
+          <button id="nav-toggle" class="nav-toggle" aria-controls="nav-links"
+                  aria-expanded="false" aria-label="Open navigation menu">☰</button>
+          <ul id="nav-links" class="nav-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galaxy.html">The Galaxy</a></li>
+            <li><a href="planets.html">Planets</a></li>
+            <li><a href="mars.html">Explore Mars</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Planets</span>
+      </nav>
+
+      <!-- PAGE HERO -->
+      <div class="page-hero">
+        <div class="page-hero-content">
+          <div class="section-label">Solar System</div>
+          <h1 class="gradient-text">The Eight Planets</h1>
+          <p style="max-width:56ch;margin:1rem auto 0;">
+            From the scorching surface of Mercury to the icy winds of Neptune – 
+            explore every planet in our Solar System.
+          </p>
+        </div>
+      </div>
+
+      <!-- FILTER + PLANET GRID -->
+      <section class="section" aria-labelledby="planets-heading">
+        <h2 id="planets-heading" class="sr-only" style="position:absolute;left:-9999px;">All Planets</h2>
+
+        <!-- Filter buttons -->
+        <div class="filter-bar" role="group" aria-label="Filter planets by type">
+          <button class="filter-btn active" data-filter="all">All Planets</button>
+          <button class="filter-btn" data-filter="rocky">Rocky</button>
+          <button class="filter-btn" data-filter="gas">Gas Giants</button>
+          <button class="filter-btn" data-filter="ice">Ice Giants</button>
+        </div>
+
+        <!-- Count indicator -->
+        <p id="planet-count" aria-live="polite" style="font-size:0.85rem;color:var(--color-text-muted);margin-bottom:1.5rem;"></p>
+
+        <!-- Planet Cards Grid -->
+        <div
+          class="grid-3 reveal-stagger reveal"
+          id="planets-grid"
+          role="list"
+          aria-label="Planet list"
+        >
+
+          <!-- Mercury -->
+          <article class="planet-card" data-type="rocky" role="listitem" id="mercury"
+                   tabindex="0" aria-label="Mercury – rocky planet">
+            <div class="planet-img-wrap">
+              <img
+                src="https://www.solarsystemscope.com/spacepedia/images/handbook/renders/mercury.png"
+                alt="Mercury – a grey, heavily cratered rocky planet"
+                loading="lazy"
+              />
+              <span class="planet-tag">Rocky</span>
+            </div>
+            <div class="planet-info">
+              <h3>Mercury</h3>
+              <p>The smallest and innermost planet. Extreme temperature swings from −180°C to 430°C.</p>
+              <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">
+                  <span aria-label="Distance from Sun">☀️ 0.39 AU</span>
+                </span>
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">
+                  <span aria-label="Orbital period">🔄 88 Earth days</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Venus -->
+          <article class="planet-card" data-type="rocky" role="listitem" id="venus"
+                   tabindex="0" aria-label="Venus – rocky planet">
+            <div class="planet-img-wrap">
+              <img
+                src="https://assets.science.nasa.gov/dynamicimage/assets/science/cds/general/images/2024/03/venus-mariner-10-pia23791-fig2.jpg?w=1096&h=1096&fit=clip&crop=faces%2Cfocalpoint"
+                alt="Venus – a yellowish-white planet shrouded in thick clouds"
+                loading="lazy"
+              />
+              <span class="planet-tag">Rocky</span>
+            </div>
+            <div class="planet-info">
+              <h3>Venus</h3>
+              <p>The hottest planet (462°C average) due to its runaway greenhouse atmosphere of CO₂.</p>
+              <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">☀️ 0.72 AU</span>
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">🔄 225 Earth days</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Earth -->
+          <article class="planet-card" data-type="rocky" role="listitem" id="earth"
+                   tabindex="0" aria-label="Earth – rocky planet">
+            <div class="planet-img-wrap">
+              <img
+                src="https://cdn.mos.cms.futurecdn.net/FaWKMJQnr2PFcYCmEyfiTm-650-80.jpg.webp"
+                alt="Earth – the Blue Marble, as photographed by Apollo 17, showing blue oceans, white clouds, and green-brown continents"
+                loading="lazy"
+              />
+              <span class="planet-tag">Rocky</span>
+            </div>
+            <div class="planet-info">
+              <h3>Earth</h3>
+              <p>Our home – the only known planet to support life. 71% of its surface is covered by ocean.</p>
+              <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">☀️ 1.00 AU</span>
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">🔄 365 days</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mars -->
+          <article class="planet-card" data-type="rocky" role="listitem" id="mars"
+                   tabindex="0" aria-label="Mars – rocky planet">
+            <div class="planet-img-wrap">
+              <img
+                src="https://www.solarsystemscope.com/spacepedia/images/handbook/renders/mars.png"
+                alt="Mars – a reddish-orange rocky planet with a visible polar ice cap"
+                loading="lazy"
+              />
+              <span class="planet-tag">Rocky</span>
+            </div>
+            <div class="planet-info">
+              <h3>Mars</h3>
+              <p>The Red Planet. Home to Olympus Mons – the Solar System's tallest volcano at 22 km.</p>
+              <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">☀️ 1.52 AU</span>
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">🔄 687 Earth days</span>
+              </div>
+              <a href="mars.html" class="btn btn-outline" style="margin-top:1rem;font-size:0.78rem;" aria-label="Explore Mars in detail">Explore →</a>
+            </div>
+          </article>
+
+          <!-- Jupiter -->
+          <article class="planet-card" data-type="gas" role="listitem" id="jupiter"
+                   tabindex="0" aria-label="Jupiter – gas giant">
+            <div class="planet-img-wrap">
+              <img
+                src="https://cdn.mos.cms.futurecdn.net/Mza6ccKYF6WVrqZekTtJxN-650-80.jpg.webp"
+                alt="Jupiter – a large gas giant planet with colourful atmospheric bands and the Great Red Spot storm"
+                loading="lazy"
+              />
+              <span class="planet-tag">Gas Giant</span>
+            </div>
+            <div class="planet-info">
+              <h3>Jupiter</h3>
+              <p>The largest planet – 11× Earth's diameter. Its Great Red Spot is a storm larger than Earth.</p>
+              <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">☀️ 5.20 AU</span>
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">🔄 11.86 Earth years</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Saturn -->
+          <article class="planet-card" data-type="gas" role="listitem" id="saturn"
+                   tabindex="0" aria-label="Saturn – gas giant">
+            <div class="planet-img-wrap">
+              <img
+                src="https://d3bkbkx82g74b8.cloudfront.net/eyJidWNrZXQiOiJsYWJyb290cy1hc3NldHMiLCJrZXkiOiJfcHVibGljXC9fZmlsZXNcL3N5c3RlbVwvY2tcL3RyZW5kaW5nXC9zYXR1cm4tNTgxNzU1MF8xOTIwXzcxNjhkYzA4MTIxNDgwODdjYjYxNzBiNWFiZjMxOTkxLmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTQwMCwiZml0IjoiY292ZXIifX19"
+                alt="Saturn – a golden gas giant with its iconic ring system stretching out around it"
+                loading="lazy"
+              />
+              <span class="planet-tag">Gas Giant</span>
+            </div>
+            <div class="planet-info">
+              <h3>Saturn</h3>
+              <p>Famous for its spectacular ring system. Its rings stretch 282,000 km but are only ~1 km thick.</p>
+              <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">☀️ 9.58 AU</span>
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">🔄 29.46 Earth years</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Uranus -->
+          <article class="planet-card" data-type="ice" role="listitem" id="uranus"
+                   tabindex="0" aria-label="Uranus – ice giant">
+            <div class="planet-img-wrap">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Uranus2.jpg/600px-Uranus2.jpg"
+                alt="Uranus – a pale blue-green ice giant planet with a faint ring system"
+                loading="lazy"
+              />
+              <span class="planet-tag">Ice Giant</span>
+            </div>
+            <div class="planet-info">
+              <h3>Uranus</h3>
+              <p>Rotates on its side (98° axial tilt) – unique among planets. The coldest planetary atmosphere: −224°C.</p>
+              <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">☀️ 19.2 AU</span>
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">🔄 84 Earth years</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Neptune -->
+          <article class="planet-card" data-type="ice" role="listitem" id="neptune"
+                   tabindex="0" aria-label="Neptune – ice giant">
+            <div class="planet-img-wrap">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Neptune_-_Voyager_2_%2829347980845%29_flatten_crop.jpg/600px-Neptune_-_Voyager_2_%2829347980845%29_flatten_crop.jpg"
+                alt="Neptune – a deep blue ice giant planet photographed by the Voyager 2 spacecraft"
+                loading="lazy"
+              />
+              <span class="planet-tag">Ice Giant</span>
+            </div>
+            <div class="planet-info">
+              <h3>Neptune</h3>
+              <p>The windiest planet – supersonic winds up to 2,100 km/h. Farthest planet from the Sun.</p>
+              <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">☀️ 30.07 AU</span>
+                <span style="font-size:0.78rem;color:var(--color-text-muted);">🔄 165 Earth years</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- COMPARISON TABLE -->
+      <section class="section" aria-labelledby="table-heading">
+        <div class="section-label">Comparison</div>
+        <h2 id="table-heading">Planet Data at a Glance</h2>
+
+        <!-- Scrollable table for mobile accessibility -->
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:1.5rem;" class="reveal">
+          <table
+            aria-label="Solar System planets comparison table"
+            style="width:100%;border-collapse:collapse;min-width:600px;font-size:0.9rem;"
+          >
+            <caption style="font-size:0.78rem;color:var(--color-text-muted);text-align:left;margin-bottom:0.75rem;">
+              Table 1: Key statistics for the eight planets of our Solar System. 
+              AU = Astronomical Unit (distance from Earth to Sun). 
+              Diameter relative to Earth (Earth = 1).
+            </caption>
+            <thead>
+              <tr style="border-bottom:2px solid var(--color-border);">
+                <th scope="col" style="padding:0.75rem 1rem;text-align:left;font-family:var(--font-display);
+                    font-size:0.78rem;color:var(--color-text-muted);letter-spacing:0.08em;">Planet</th>
+                <th scope="col" style="padding:0.75rem 1rem;text-align:left;font-family:var(--font-display);
+                    font-size:0.78rem;color:var(--color-text-muted);letter-spacing:0.08em;">Type</th>
+                <th scope="col" style="padding:0.75rem 1rem;text-align:right;font-family:var(--font-display);
+                    font-size:0.78rem;color:var(--color-text-muted);letter-spacing:0.08em;">Dist. from Sun (AU)</th>
+                <th scope="col" style="padding:0.75rem 1rem;text-align:right;font-family:var(--font-display);
+                    font-size:0.78rem;color:var(--color-text-muted);letter-spacing:0.08em;">Diameter (× Earth)</th>
+                <th scope="col" style="padding:0.75rem 1rem;text-align:right;font-family:var(--font-display);
+                    font-size:0.78rem;color:var(--color-text-muted);letter-spacing:0.08em;">Moons</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid rgba(167,139,250,0.1);">
+                <td style="padding:0.75rem 1rem;font-weight:600;">Mercury</td>
+                <td style="padding:0.75rem 1rem;color:var(--color-text-muted);">Rocky</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">0.39</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">0.38</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">0</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(167,139,250,0.1);">
+                <td style="padding:0.75rem 1rem;font-weight:600;">Venus</td>
+                <td style="padding:0.75rem 1rem;color:var(--color-text-muted);">Rocky</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">0.72</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">0.95</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">0</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(167,139,250,0.1);background:rgba(167,139,250,0.04);">
+                <td style="padding:0.75rem 1rem;font-weight:600;">Earth</td>
+                <td style="padding:0.75rem 1rem;color:var(--color-text-muted);">Rocky</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">1.00</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-primary);">1.00</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">1</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(167,139,250,0.1);">
+                <td style="padding:0.75rem 1rem;font-weight:600;">Mars</td>
+                <td style="padding:0.75rem 1rem;color:var(--color-text-muted);">Rocky</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">1.52</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">0.53</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">2</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(167,139,250,0.1);">
+                <td style="padding:0.75rem 1rem;font-weight:600;">Jupiter</td>
+                <td style="padding:0.75rem 1rem;color:var(--color-text-muted);">Gas Giant</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">5.20</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-accent);">11.21</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">95</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(167,139,250,0.1);">
+                <td style="padding:0.75rem 1rem;font-weight:600;">Saturn</td>
+                <td style="padding:0.75rem 1rem;color:var(--color-text-muted);">Gas Giant</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">9.58</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">9.45</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">146</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(167,139,250,0.1);">
+                <td style="padding:0.75rem 1rem;font-weight:600;">Uranus</td>
+                <td style="padding:0.75rem 1rem;color:var(--color-text-muted);">Ice Giant</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">19.2</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">4.01</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">28</td>
+              </tr>
+              <tr>
+                <td style="padding:0.75rem 1rem;font-weight:600;">Neptune</td>
+                <td style="padding:0.75rem 1rem;color:var(--color-text-muted);">Ice Giant</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">30.07</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">3.88</td>
+                <td style="padding:0.75rem 1rem;text-align:right;color:var(--color-text-muted);">16</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <a href="index.html" class="footer-brand" aria-label="Big Planetarium – Home">
+            <span aria-hidden="true">🔭</span> Big Planetarium
+          </a>
+          <p class="footer-tagline">Space education for everyone, from Bristol.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-nav" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galaxy.html">The Galaxy</a></li>
+            <li><a href="planets.html">Planets</a></li>
+            <li><a href="mars.html">Explore Mars</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-copy">
+        © 2026 Big Planetarium, Bristol. Educational prototype. Images: NASA (public domain) via Wikimedia Commons.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Accessibility controls -->
+  <div class="a11y-controls" role="group" aria-label="Accessibility controls">
+    <button id="btn-font-increase" title="Increase font size" aria-label="Increase font size">A+</button>
+    <button id="btn-font-decrease" title="Decrease font size" aria-label="Decrease font size">A−</button>
+    <button id="btn-font-reset"    title="Reset font size"    aria-label="Reset font size to default">A</button>
+    <button id="btn-contrast"      title="Toggle high contrast" aria-label="Toggle high contrast mode" aria-pressed="false">⊙</button>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ============================================================
+       Planets page – Filter functionality
+       Filters planet cards by type (rocky / gas / ice).
+       Updates the live count announcement for screen readers.
+    ============================================================ */
+    (function initFilter() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const planetCards = document.querySelectorAll('#planets-grid .planet-card');
+      const countEl = document.getElementById('planet-count');
+
+      function updateCount() {
+        // Count visible cards
+        const visible = Array.from(planetCards).filter(c => c.getAttribute('data-hidden') !== 'true').length;
+        countEl.textContent = `Showing ${visible} of ${planetCards.length} planets`;
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          // Update active button state
+          filterBtns.forEach(b => {
+            b.classList.remove('active');
+            b.removeAttribute('aria-pressed');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+
+          // Show/hide cards
+          planetCards.forEach(card => {
+            const type = card.getAttribute('data-type');
+            const hide = filter !== 'all' && type !== filter;
+            card.setAttribute('data-hidden', hide);
+          });
+
+          updateCount();
+        });
+      });
+
+      // Initial count
+      updateCount();
+    })();
+  </script>
+</body>
+</html>

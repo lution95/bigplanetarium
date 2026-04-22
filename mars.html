@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Mars – the Red Planet. Learn about its atmosphere, geology, moons, and the missions that have visited it." />
+
+  <title>Explore Mars – Big Planetarium</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <div id="a11y-live" aria-live="polite" aria-atomic="true"
+       style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"></div>
+
+  <div class="page-wrapper">
+
+    <!-- NAVIGATION -->
+    <header>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <a href="index.html" class="nav-logo" aria-label="Big Planetarium – Home">
+            <span class="nav-logo-icon" aria-hidden="true">🔭</span>
+            <span>Big Planetarium</span>
+          </a>
+          <button id="nav-toggle" class="nav-toggle" aria-controls="nav-links"
+                  aria-expanded="false" aria-label="Open navigation menu">☰</button>
+          <ul id="nav-links" class="nav-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galaxy.html">The Galaxy</a></li>
+            <li><a href="planets.html">Planets</a></li>
+            <li><a href="mars.html">Explore Mars</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="planets.html">Planets</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Mars</span>
+      </nav>
+
+      <!-- MARS HERO -->
+      <div class="planet-hero-wrapper">
+
+        <!-- Planet visual -->
+        <div class="planet-visual">
+          <img
+            class="planet-sphere"
+            src="https://www.solarsystemscope.com/spacepedia/images/handbook/renders/mars.png"
+            alt="Mars – the Red Planet, showing its reddish-orange surface with visible polar ice caps"
+            style="object-fit:cover;"
+          />
+        </div>
+
+        <!-- Planet headline info -->
+        <div>
+          <p class="planet-meta-title">4th Planet from the Sun</p>
+          <h1 style="color:#fff;margin-bottom:0.25rem;">Mars</h1>
+          <p class="text-accent" style="font-family:var(--font-display);font-size:0.9rem;
+             letter-spacing:0.1em;margin-bottom:1.5rem;">THE RED PLANET</p>
+
+          <p>
+            Mars is the fourth planet from the Sun and the second-smallest planet in the Solar System. 
+            Named after the Roman god of war, it is often described as the "Red Planet" due to the 
+            iron oxide (rust) prevalent on its surface.
+          </p>
+
+          <div class="stats-grid" style="margin-top:1.5rem;">
+            <div class="stat-pill">
+              <span class="value">−63°C</span>
+              <span class="label">Avg. Temp.</span>
+            </div>
+            <div class="stat-pill">
+              <span class="value">687</span>
+              <span class="label">Day Orbital Period</span>
+            </div>
+            <div class="stat-pill">
+              <span class="value">1.52</span>
+              <span class="label">AU from Sun</span>
+            </div>
+            <div class="stat-pill">
+              <span class="value">2</span>
+              <span class="label">Moons</span>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="planets.html" class="btn btn-outline">← Back to Planets</a>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="divider" />
+
+      <!-- TABS: Detailed info -->
+      <section class="section" aria-labelledby="mars-detail-heading">
+        <h2 id="mars-detail-heading" class="sr-only"
+            style="position:absolute;left:-9999px;">Detailed information about Mars</h2>
+
+        <div role="tablist" class="tab-list" aria-label="Mars information tabs">
+          <button
+            role="tab"
+            id="tab-overview"
+            class="tab-btn"
+            aria-selected="true"
+            aria-controls="panel-overview"
+            tabindex="0"
+          >Overview</button>
+
+          <button
+            role="tab"
+            id="tab-geology"
+            class="tab-btn"
+            aria-selected="false"
+            aria-controls="panel-geology"
+            tabindex="-1"
+          >Geology</button>
+
+          <button
+            role="tab"
+            id="tab-atmosphere"
+            class="tab-btn"
+            aria-selected="false"
+            aria-controls="panel-atmosphere"
+            tabindex="-1"
+          >Atmosphere</button>
+
+          <button
+            role="tab"
+            id="tab-missions"
+            class="tab-btn"
+            aria-selected="false"
+            aria-controls="panel-missions"
+            tabindex="-1"
+          >Missions</button>
+
+          <button
+            role="tab"
+            id="tab-moons"
+            class="tab-btn"
+            aria-selected="false"
+            aria-controls="panel-moons"
+            tabindex="-1"
+          >Moons</button>
+        </div>
+
+        <!-- Panel: Overview -->
+        <div
+          id="panel-overview"
+          role="tabpanel"
+          aria-labelledby="tab-overview"
+          class="tab-panel active"
+        >
+          <div class="grid-2">
+            <div>
+              <p>
+                Mars is a terrestrial planet with a thin atmosphere, having surface features 
+                reminiscent of both the impact craters of the Moon and the valleys, deserts, 
+                and polar ice caps of Earth.
+              </p>
+              <p>
+                A Martian day (called a <em>sol</em>) is 24 hours and 37 minutes – just slightly 
+                longer than an Earth day. Its axial tilt of 25.2° is also similar to Earth's 23.5°, 
+                meaning Mars experiences seasons just like we do.
+              </p>
+              <p>
+                The planet's reddish appearance is caused by iron oxide (rust) in its soil 
+                and dust. Iron-rich dust particles are lifted into the atmosphere during 
+                planet-wide dust storms, which can last for months.
+              </p>
+
+              <div class="info-box" role="note" style="margin-top:1.5rem;">
+                <p>
+                  <strong>Fun fact:</strong> You would weigh only 37.8% of your Earth weight on Mars, 
+                  because its gravity is much weaker – about 3.72 m/s² compared to Earth's 9.81 m/s².
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <figure>
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/PIA23491-MarsInSight-SurfaceView-20190409.jpg/800px-PIA23491-MarsInSight-SurfaceView-20190409.jpg"
+                  alt="The surface of Mars photographed by NASA's InSight lander, showing a flat, rocky, dusty red landscape under a pink-hued sky"
+                  style="border-radius:var(--radius);width:100%;"
+                  loading="lazy"
+                />
+                <figcaption style="font-size:0.78rem;color:var(--color-text-muted);margin-top:0.5rem;text-align:center;">
+                  Mars surface, photographed by NASA InSight. Credit: NASA/JPL-Caltech (public domain)
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Geology -->
+        <div
+          id="panel-geology"
+          role="tabpanel"
+          aria-labelledby="tab-geology"
+          class="tab-panel"
+        >
+          <p>
+            Mars has some of the most dramatic geological features in the Solar System. 
+            Despite being geologically less active than Earth today, its history was shaped 
+            by massive volcanism, tectonic activity, and water.
+          </p>
+
+          <div class="grid-3" style="margin-top:1.5rem;">
+            <article class="card">
+              <div class="card-body">
+                <h3 class="text-primary">Olympus Mons</h3>
+                <p>The tallest volcano and mountain in the Solar System, standing 21.9 km high – 
+                   nearly 2.5× the height of Mount Everest. It is a shield volcano roughly 
+                   the size of France.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <h3 class="text-accent">Valles Marineris</h3>
+                <p>A canyon system stretching 4,000 km long, up to 200 km wide, and up to 
+                   7 km deep – making Earth's Grand Canyon look tiny by comparison.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <h3 class="text-accent2">Polar Ice Caps</h3>
+                <p>Both poles have permanent ice caps composed of water ice and dry ice (frozen CO₂). 
+                   The southern polar cap contains enough water to cover the planet to 11 m depth.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Panel: Atmosphere -->
+        <div
+          id="panel-atmosphere"
+          role="tabpanel"
+          aria-labelledby="tab-atmosphere"
+          class="tab-panel"
+        >
+          <div class="grid-2">
+            <div>
+              <p>
+                Mars has a very thin atmosphere – about 1% the pressure of Earth's – composed 
+                primarily of carbon dioxide (95.3%), nitrogen (2.6%), and argon (1.9%), 
+                with trace amounts of other gases.
+              </p>
+              <p>
+                This thin atmosphere means Mars experiences extreme temperatures. 
+                Surface temperatures can range from −153°C at the poles in winter 
+                to a pleasant 20°C at the equator on a summer day. 
+              </p>
+              <p>
+                The low atmospheric pressure means liquid water cannot exist stably on 
+                the surface today – it would instantly evaporate. However, evidence suggests 
+                Mars once had a thicker atmosphere and liquid water oceans billions of years ago.
+              </p>
+
+              <!-- Atmospheric composition visual (simple bar chart using CSS) -->
+              <h3 style="margin:1.5rem 0 1rem;">Atmospheric Composition</h3>
+              <div role="img" aria-label="Bar chart of Mars atmospheric composition: CO₂ 95.3%, Nitrogen 2.6%, Argon 1.9%, Other 0.2%">
+                <div style="margin-bottom:0.75rem;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.3rem;">
+                    <span>Carbon Dioxide (CO₂)</span><span class="text-primary">95.3%</span>
+                  </div>
+                  <div style="background:rgba(167,139,250,0.15);border-radius:100px;height:10px;">
+                    <div style="width:95.3%;background:var(--color-primary);border-radius:100px;height:100%;"></div>
+                  </div>
+                </div>
+                <div style="margin-bottom:0.75rem;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.3rem;">
+                    <span>Nitrogen (N₂)</span><span class="text-accent">2.6%</span>
+                  </div>
+                  <div style="background:rgba(56,189,248,0.15);border-radius:100px;height:10px;">
+                    <div style="width:2.6%;background:var(--color-accent);border-radius:100px;height:100%;min-width:4px;"></div>
+                  </div>
+                </div>
+                <div style="margin-bottom:0.75rem;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.3rem;">
+                    <span>Argon (Ar)</span><span class="text-accent2">1.9%</span>
+                  </div>
+                  <div style="background:rgba(244,114,182,0.15);border-radius:100px;height:10px;">
+                    <div style="width:1.9%;background:var(--color-accent2);border-radius:100px;height:100%;min-width:4px;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.3rem;">
+                    <span>Other gases</span><span style="color:var(--color-text-muted);">0.2%</span>
+                  </div>
+                  <div style="background:rgba(148,163,184,0.15);border-radius:100px;height:10px;">
+                    <div style="width:0.2%;background:var(--color-text-muted);border-radius:100px;height:100%;min-width:4px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <figure>
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Mars_atmosphere.jpg/800px-Mars_atmosphere.jpg"
+                alt="Mars photographed from orbit, showing its thin pinkish-orange atmosphere as a thin haze above the horizon against the blackness of space"
+                style="border-radius:var(--radius);width:100%;"
+                loading="lazy"
+              />
+              <figcaption style="font-size:0.78rem;color:var(--color-text-muted);margin-top:0.5rem;text-align:center;">
+                Mars' atmosphere visible from orbit. Credit: NASA (public domain)
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Panel: Missions -->
+        <div
+          id="panel-missions"
+          role="tabpanel"
+          aria-labelledby="tab-missions"
+          class="tab-panel"
+        >
+          <p>
+            Mars is the most visited planet beyond Earth. Over 50 missions have been sent to Mars, 
+            though many have failed. Here are some of the most significant:
+          </p>
+
+          <!-- Accordion for missions -->
+          <div class="accordion" style="margin-top:1.5rem;">
+
+            <div class="accordion-item">
+              <button
+                class="accordion-btn"
+                aria-expanded="false"
+                aria-controls="acc-viking"
+                id="btn-viking"
+              >
+                Viking 1 &amp; 2 (1976) – NASA
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div id="acc-viking" class="accordion-panel" role="region" aria-labelledby="btn-viking">
+                <p>The first spacecraft to successfully land on Mars and return images from the surface. 
+                   They conducted the first biological experiments on another planet, 
+                   though results remained inconclusive for signs of life.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-btn"
+                aria-expanded="false"
+                aria-controls="acc-pathfinder"
+                id="btn-pathfinder"
+              >
+                Mars Pathfinder &amp; Sojourner (1997) – NASA
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div id="acc-pathfinder" class="accordion-panel" role="region" aria-labelledby="btn-pathfinder">
+                <p>Pathfinder deployed Sojourner – the first Mars rover – which explored 
+                   the Ares Vallis region for 83 days. It returned over 16,000 images 
+                   and 15 chemical analyses of rocks and soil.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-btn"
+                aria-expanded="false"
+                aria-controls="acc-curiosity"
+                id="btn-curiosity"
+              >
+                Curiosity Rover (2012–present) – NASA
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div id="acc-curiosity" class="accordion-panel" role="region" aria-labelledby="btn-curiosity">
+                <p>Still operating in Gale Crater, Curiosity confirmed Mars once had the 
+                   chemical ingredients and energy sources needed to support microbial life. 
+                   It is the size of a car and carries 10 science instruments.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button
+                class="accordion-btn"
+                aria-expanded="false"
+                aria-controls="acc-perseverance"
+                id="btn-perseverance"
+              >
+                Perseverance &amp; Ingenuity (2021–present) – NASA
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div id="acc-perseverance" class="accordion-panel" role="region" aria-labelledby="btn-perseverance">
+                <p>Perseverance is collecting rock samples for eventual return to Earth and 
+                   searching for signs of ancient life. It carried Ingenuity – the first 
+                   powered aircraft to fly on another planet – which has completed over 70 flights.</p>
+              </div>
+            </div>
+
+          </div><!-- /.accordion -->
+
+          <!-- Video: Mars missions overview -->
+          <div style="margin-top:2.5rem;">
+            <h3 style="margin-bottom:1rem;">Watch: Mars Exploration Highlights</h3>
+            <div class="video-container">
+              <iframe
+                src="https://www.youtube.com/embed/dqSMQwHzxw0"
+                title="NASA Mars Exploration Highlights – a summary of key missions to the Red Planet including rovers and landers"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p style="font-size:0.78rem;color:var(--color-text-muted);margin-top:0.5rem;">
+              Credit: NASA. 
+              <a href="https://www.youtube.com/watch?v=dqSMQwHzxw0" target="_blank" rel="noopener noreferrer"
+                 style="color:var(--color-accent)">Open on YouTube</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel: Moons -->
+        <div
+          id="panel-moons"
+          role="tabpanel"
+          aria-labelledby="tab-moons"
+          class="tab-panel"
+        >
+          <p>
+            Mars has two small, irregularly shaped moons: <strong>Phobos</strong> and 
+            <strong>Deimos</strong>. Both were discovered in 1877 by American astronomer 
+            Asaph Hall and are named after the sons of the Greek god Ares (the Greek 
+            equivalent of Mars) – Fear (Phobos) and Dread (Deimos).
+          </p>
+
+          <div class="grid-2" style="margin-top:2rem;">
+            <article class="card">
+              <div class="card-body">
+                <h3 class="text-primary" style="font-size:1.4rem;">Phobos</h3>
+                <p style="font-size:0.78rem;color:var(--color-text-muted);margin-bottom:1rem;">
+                  (FOH-bos) – "Fear"
+                </p>
+                <p>The larger and innermost of Mars' two moons. It orbits so close to Mars 
+                   (just 6,000 km above the surface) that it completes three orbits per Martian day.</p>
+                <p>Phobos is gradually spiralling closer to Mars and is expected to either 
+                   crash into Mars or break apart into a ring system in about 50 million years.</p>
+                <div class="stats-grid" style="margin-top:1rem;">
+                  <div class="stat-pill" style="min-width:auto;">
+                    <span class="value" style="font-size:1rem;">27 km</span>
+                    <span class="label">Mean Diameter</span>
+                  </div>
+                  <div class="stat-pill" style="min-width:auto;">
+                    <span class="value" style="font-size:1rem;">7.6 hrs</span>
+                    <span class="label">Orbital Period</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <h3 class="text-accent" style="font-size:1.4rem;">Deimos</h3>
+                <p style="font-size:0.78rem;color:var(--color-text-muted);margin-bottom:1rem;">
+                  (DEE-mos) – "Dread"
+                </p>
+                <p>The smaller and outermost moon. It is the smallest known moon in the 
+                   Solar System. From the surface of Mars, Deimos appears as a tiny bright 
+                   dot in the sky – barely distinguishable from a star.</p>
+                <p>Unlike Phobos, Deimos is slowly moving away from Mars and will eventually 
+                   escape Martian gravity entirely.</p>
+                <div class="stats-grid" style="margin-top:1rem;">
+                  <div class="stat-pill" style="min-width:auto;">
+                    <span class="value" style="font-size:1rem;">15 km</span>
+                    <span class="label">Mean Diameter</span>
+                  </div>
+                  <div class="stat-pill" style="min-width:auto;">
+                    <span class="value" style="font-size:1rem;">30.3 hrs</span>
+                    <span class="label">Orbital Period</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- NEXT PLANET NAVIGATION -->
+      <hr class="divider" />
+      <div class="section" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;padding-bottom:1.5rem;">
+        <a href="planets.html#earth" class="btn btn-outline" aria-label="Previous planet: Earth">
+          ← Earth
+        </a>
+        <a href="planets.html" class="btn btn-outline" aria-label="Back to all planets">
+          All Planets
+        </a>
+        <a href="planets.html#jupiter" class="btn btn-outline" aria-label="Next planet: Jupiter">
+          Jupiter →
+        </a>
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <a href="index.html" class="footer-brand" aria-label="Big Planetarium – Home">
+            <span aria-hidden="true">🔭</span> Big Planetarium
+          </a>
+          <p class="footer-tagline">Space education for everyone, from Bristol.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-nav" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galaxy.html">The Galaxy</a></li>
+            <li><a href="planets.html">Planets</a></li>
+            <li><a href="mars.html">Explore Mars</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-copy">
+        © 2026 Big Planetarium, Bristol. Educational prototype. 
+        Images: NASA/JPL-Caltech (public domain).
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Accessibility controls -->
+  <div class="a11y-controls" role="group" aria-label="Accessibility controls">
+    <button id="btn-font-increase" title="Increase font size" aria-label="Increase font size">A+</button>
+    <button id="btn-font-decrease" title="Decrease font size" aria-label="Decrease font size">A−</button>
+    <button id="btn-font-reset"    title="Reset font size"    aria-label="Reset font size to default">A</button>
+    <button id="btn-contrast"      title="Toggle high contrast" aria-label="Toggle high contrast mode" aria-pressed="false">⊙</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

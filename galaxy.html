@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover the Milky Way galaxy – our cosmic home. Learn about its structure, size, age, and our place within it." />
+
+  <title>The Milky Way Galaxy – Big Planetarium</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <div id="a11y-live" aria-live="polite" aria-atomic="true"
+       style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"></div>
+
+  <div class="page-wrapper">
+
+    <!-- NAVIGATION -->
+    <header>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <a href="index.html" class="nav-logo" aria-label="Big Planetarium – Home">
+            <span class="nav-logo-icon" aria-hidden="true">🔭</span>
+            <span>Big Planetarium</span>
+          </a>
+          <button id="nav-toggle" class="nav-toggle" aria-controls="nav-links"
+                  aria-expanded="false" aria-label="Open navigation menu">☰</button>
+          <ul id="nav-links" class="nav-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galaxy.html">The Galaxy</a></li>
+            <li><a href="planets.html">Planets</a></li>
+            <li><a href="mars.html">Explore Mars</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">The Galaxy</span>
+      </nav>
+
+      <!-- PAGE HERO -->
+      <div class="page-hero">
+        <div class="page-hero-content">
+          <div class="section-label">Our Cosmic Home</div>
+          <h1 class="gradient-text">The Milky Way</h1>
+          <p style="max-width:60ch;margin:1rem auto 0;">
+            A barred spiral galaxy containing over 200 billion stars – and somewhere 
+            inside it, a small blue planet called Earth.
+          </p>
+        </div>
+      </div>
+
+      <!-- GALAXY OVERVIEW -->
+      <section class="section" aria-labelledby="overview-heading">
+        <div class="grid-2">
+
+          <div class="reveal">
+            <div class="section-label">Overview</div>
+            <h2 id="overview-heading">What Is the Milky Way?</h2>
+            <p>
+              The Milky Way is the galaxy that contains our Solar System. It is a 
+              barred spiral galaxy – meaning it has a central bar-shaped structure 
+              made of stars, from which spiral arms extend outward.
+            </p>
+            <p>
+              On a clear, dark night you can see a faint band of light stretching 
+              across the sky. This is our edge-on view of the Milky Way – we are 
+              looking along the plane of the galaxy itself.
+            </p>
+            <p>
+              Our Solar System sits roughly 26,000 light-years from the galactic 
+              centre, in a minor arm called the Orion Arm (or Orion Spur), nestled 
+              between two major spiral arms.
+            </p>
+
+            <div class="info-box" role="note">
+              <p>
+                <strong>Did you know?</strong> It takes the Solar System approximately 
+                230 million years to complete one orbit around the galactic centre – 
+                a period astronomers call a "galactic year" or "cosmic year".
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <figure>
+              <img
+                src="https://cosmosatyourdoorstep.com/wp-content/uploads/2023/02/andromeda-galaxy-milky-way.jpg?w=1024"
+                alt="The Milky Way photographed from ESO's Very Large Telescope in Chile, showing a brilliant band of stars and glowing nebulae against the night sky"
+                style="border-radius:12px;border:1px solid rgba(167,139,250,0.2);"
+                loading="lazy"
+              />
+              <figcaption style="font-size:0.8rem;color:var(--color-text-muted);margin-top:0.6rem;text-align:center;">
+                The Milky Way as seen from ESO's Very Large Telescope site. 
+                Credit: ESO (CC BY 4.0)
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- KEY FACTS -->
+      <section class="section" aria-labelledby="facts-heading">
+        <div class="section-label">By the Numbers</div>
+        <h2 id="facts-heading">Galaxy Facts</h2>
+
+        <div class="stats-grid reveal">
+          <div class="stat-pill">
+            <span class="value">200B+</span>
+            <span class="label">Stars</span>
+          </div>
+          <div class="stat-pill">
+            <span class="value">100 kly</span>
+            <span class="label">Diameter</span>
+          </div>
+          <div class="stat-pill">
+            <span class="value">13.6B</span>
+            <span class="label">Years Old</span>
+          </div>
+          <div class="stat-pill">
+            <span class="value">26 kly</span>
+            <span class="label">Earth to Centre</span>
+          </div>
+          <div class="stat-pill">
+            <span class="value">4M☉</span>
+            <span class="label">Central Black Hole Mass</span>
+          </div>
+        </div>
+
+        <p style="font-size:0.8rem;margin-top:1rem;">
+          kly = thousand light-years &nbsp;|&nbsp; ☉ = solar masses
+        </p>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- STRUCTURE SECTION -->
+      <section class="section" aria-labelledby="structure-heading">
+        <div class="section-label">Structure</div>
+        <h2 id="structure-heading">Anatomy of the Milky Way</h2>
+        <p>The Milky Way has several distinct structural components, each with different properties.</p>
+
+        <div class="grid-3 reveal-stagger reveal" style="margin-top:2rem;">
+
+          <article class="card">
+            <div class="card-body">
+              <div style="font-size:2rem;margin-bottom:0.75rem;" aria-hidden="true">⭕</div>
+              <h3 class="text-accent">The Galactic Core</h3>
+              <p>
+                The dense central region houses billions of tightly packed stars and, 
+                at its very heart, a supermassive black hole called <em>Sagittarius A*</em>, 
+                with a mass about 4 million times that of our Sun.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <div style="font-size:2rem;margin-bottom:0.75rem;" aria-hidden="true">🌀</div>
+              <h3 class="text-primary">Spiral Arms</h3>
+              <p>
+                Four main spiral arms extend from the central bar: the Perseus Arm, 
+                Norma Arm, Sagittarius Arm, and Scutum–Centaurus Arm. Our Solar System 
+                lives in the smaller Orion Spur.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <div style="font-size:2rem;margin-bottom:0.75rem;" aria-hidden="true">✨</div>
+              <h3 class="text-accent2">The Halo</h3>
+              <p>
+                Surrounding the disc is a sparse, spherical halo of old stars and 
+                globular clusters. Dark matter – invisible but gravitationally influential – 
+                also extends far beyond the visible galaxy.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- VIDEO -->
+      <section class="section" aria-labelledby="video-heading">
+        <div class="section-label">Watch &amp; Learn</div>
+        <h2 id="video-heading">Tour of the Milky Way</h2>
+        <p>
+          This NASA Hubble Space Telescope video provides a stunning visual 
+          journey through our galaxy.
+        </p>
+        <div class="video-container reveal" style="max-width:800px;margin-top:1.5rem;">
+          <iframe
+            src="https://www.youtube.com/embed/libKVRa01L8"
+            title="Tour of the Milky Way – NASA Hubble Space Telescope visualisation showing the structure of our galaxy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p style="font-size:0.8rem;margin-top:0.75rem;color:var(--color-text-muted);">
+          Video: NASA Goddard Space Flight Center. Hosted on YouTube. 
+          <a href="https://www.youtube.com/watch?v=pwe5-5EOAuI" target="_blank" rel="noopener noreferrer"
+             style="color:var(--color-accent)">Open on YouTube</a>
+        </p>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- INTERACTIVE QUIZ -->
+      <section class="section" aria-labelledby="quiz-heading">
+        <div class="section-label">Test Your Knowledge</div>
+        <h2 id="quiz-heading">Space Quiz</h2>
+        <p>How much do you know about our Solar System? Try our quick quiz to find out!</p>
+
+        <div style="max-width:600px;background:var(--color-bg-card);border:1px solid var(--color-border);
+                    border-radius:var(--radius);padding:2rem;margin-top:2rem;" class="reveal">
+
+          <!-- Quiz container -->
+          <div id="planet-quiz">
+            <p id="quiz-progress" style="font-size:0.85rem;color:var(--color-text-muted);margin-bottom:1rem;"></p>
+            <p id="quiz-question" style="font-size:1.1rem;font-weight:600;margin-bottom:1.5rem;
+               color:var(--color-text);max-width:none;"></p>
+            <div id="quiz-options" role="group" aria-label="Answer options"></div>
+            <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+            <button
+              id="quiz-next"
+              class="btn btn-primary"
+              style="margin-top:1rem;"
+              hidden
+            >Next Question →</button>
+          </div>
+
+          <!-- Result shown after quiz ends -->
+          <div id="quiz-result" hidden aria-live="polite" style="text-align:center;"></div>
+
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- NEIGHBOUR GALAXIES -->
+      <section class="section" aria-labelledby="neighbours-heading">
+        <div class="section-label">Our Neighbours</div>
+        <h2 id="neighbours-heading">Beyond the Milky Way</h2>
+        <p>
+          The Milky Way is part of a larger group of galaxies called the 
+          <strong>Local Group</strong>, which contains more than 54 galaxies.
+        </p>
+
+        <div class="grid-3 reveal-stagger reveal" style="margin-top:2rem;">
+
+          <article class="card">
+            <div class="card-body">
+              <h3 style="color:#fff;">Andromeda (M31)</h3>
+              <p>Our nearest large galactic neighbour, about 2.537 million light-years away. 
+                 It is on a collision course with the Milky Way – expected in about 4.5 billion years.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <h3 style="color:#fff;">Large Magellanic Cloud</h3>
+              <p>A satellite dwarf galaxy orbiting the Milky Way, visible to the naked eye 
+                 from the Southern Hemisphere, approximately 160,000 light-years away.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <h3 style="color:#fff;">Triangulum Galaxy (M33)</h3>
+              <p>The third-largest galaxy in the Local Group. At roughly 2.73 million 
+                 light-years away, it is one of the most distant objects visible to the naked eye.</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <a href="index.html" class="footer-brand" aria-label="Big Planetarium – Home">
+            <span aria-hidden="true">🔭</span> Big Planetarium
+          </a>
+          <p class="footer-tagline">Space education for everyone, from Bristol.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-nav" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galaxy.html">The Galaxy</a></li>
+            <li><a href="planets.html">Planets</a></li>
+            <li><a href="mars.html">Explore Mars</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-copy">
+        © 2026 Big Planetarium, Bristol. Educational prototype. 
+        Images: ESO (CC BY 4.0), NASA (public domain).
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Accessibility controls -->
+  <div class="a11y-controls" role="group" aria-label="Accessibility controls">
+    <button id="btn-font-increase" title="Increase font size" aria-label="Increase font size">A+</button>
+    <button id="btn-font-decrease" title="Decrease font size" aria-label="Decrease font size">A−</button>
+    <button id="btn-font-reset"    title="Reset font size"    aria-label="Reset font size to default">A</button>
+    <button id="btn-contrast"      title="Toggle high contrast" aria-label="Toggle high contrast mode" aria-pressed="false">⊙</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
